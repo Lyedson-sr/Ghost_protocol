@@ -34,8 +34,8 @@ if (tipo == "terminal") {
     var cursor = (current_time div 500) mod 2 == 0 ? "_" : "";
     draw_text(x1 + 12, y2 - 24, "> " + entrada + cursor);
 } else {
-    draw_text_ext(x1 + 12, y1 + 36, string_join_ext("\n", linhas), espaco_linha, x2 - x1 - 24);
-    draw_text(x2 - 140, y2 - 22, "[E] sair");
+    draw_text_ext(x1 + 12, y1 + 32, string_join_ext("\n", linhas), 16, x2 - x1 - 24);
+    draw_text(x2 - 160, y2 - 24, "[E] sair");
 }
 draw_set_font(_fonte_anterior);
 draw_set_color(c_white);

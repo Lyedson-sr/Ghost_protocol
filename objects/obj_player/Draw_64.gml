@@ -127,60 +127,6 @@ if (_mostrar_hud_tempo)
     }
 }
 
-// Atalhos no canto superior esquerdo: icone + tecla correspondente.
-if (_mostrar_hud_tempo && !global.notas_abertas)
-{
-    var _atalhos = [
-        { sprite: spr_book_icon,     tecla: "C" },   // Caderno (guia)
-        { sprite: spr_notebook_icon, tecla: "N" }    // Bloco de notas
-    ];
-
-    var _icone_tam = 40;     // tamanho do icone na tela, em pixels
-    var _icone_gap = 8;      // espaco vertical entre os atalhos
-    var _tecla_tam = 26;     // tamanho do quadradinho da tecla
-    var _at_x = _hud_margem;
-    var _at_y = 12;
-
-    var _fonte_atalho_ant = draw_get_font();
-    var _filtro_atalho_ant = gpu_get_texfilter();
-    gpu_set_texfilter(true);   // suaviza a reducao dos sprites (512px -> 40px)
-    draw_set_font(fonte_interacao);
-    draw_set_halign(fa_center);
-    draw_set_valign(fa_middle);
-
-    for (var _ia = 0; _ia < array_length(_atalhos); _ia++)
-    {
-        var _spr_at = _atalhos[_ia].sprite;
-        var _ay = _at_y + _ia * (_icone_tam + _icone_gap);
-
-        // Icone (escala calculada pelo tamanho real do sprite e respeitando a origem)
-        var _esc_at = _icone_tam / max(sprite_get_width(_spr_at), sprite_get_height(_spr_at));
-        draw_sprite_ext(_spr_at, 0,
-            _at_x + sprite_get_xoffset(_spr_at) * _esc_at,
-            _ay + sprite_get_yoffset(_spr_at) * _esc_at,
-            _esc_at, _esc_at, 0, c_white, 1);
-
-        // Tecla ao lado do icone
-        var _kx1 = _at_x + _icone_tam + 8;
-        var _ky1 = _ay + (_icone_tam - _tecla_tam) * 0.5;
-        var _kx2 = _kx1 + _tecla_tam;
-        var _ky2 = _ky1 + _tecla_tam;
-
-        draw_set_alpha(0.75);
-        draw_set_color(c_black);
-        draw_roundrect(_kx1, _ky1, _kx2, _ky2, false);
-        draw_set_alpha(1);
-        draw_set_color(c_white);
-        draw_roundrect(_kx1, _ky1, _kx2, _ky2, true);
-        draw_text((_kx1 + _kx2) * 0.5, (_ky1 + _ky2) * 0.5, _atalhos[_ia].tecla);
-    }
-
-    draw_set_halign(fa_left);
-    draw_set_valign(fa_top);
-    draw_set_font(_fonte_atalho_ant);
-    gpu_set_texfilter(_filtro_atalho_ant);
-}
-
 if (global.notas_abertas)
 {
     var _gw_n = _hud_gw;

@@ -1,6 +1,4 @@
-/// Evento Desenhar GUI - caderno (fases 2 a 5)
-// ARQUIVO COMPARTILHADO: este Draw e identico em obj_Caderno_1..4.
-// Os textos de cada fase ficam no Create de cada objeto.
+/// Evento Desenhar GUI - obj_Caderno
 
 var _gw = display_get_gui_width();
 var _gh = display_get_gui_height();
@@ -15,7 +13,7 @@ var _tab_y = _y + 20;
 var _tab_h = 54;
 var _tab_gap = 8;
 var _tab_margin = 28;
-var _tab_w = (_w - 2 * _tab_margin - (total_abas - 1) * _tab_gap) / total_abas;
+var _tab_w = (_w - 2 * _tab_margin - 2 * _tab_gap) / 3;
 
 var _page_x = _x + 28;
 var _page_y = _y + 88;
@@ -25,151 +23,247 @@ var _page_h = _h - 108;
 var _right_x = _page_x + _page_w + 4;
 var _fonte_anterior = draw_get_font();
 draw_set_font(fonte_caderno);
-draw_set_halign(fa_left);
-draw_set_valign(fa_top);
 
 // --------------------------------------------------
-// 1. FUNDO E MOLDURA
+// 1. FUNDO E MOLDURA EXTERNA
 // --------------------------------------------------
 
 draw_set_alpha(1);
 draw_set_color(cor_fundo);
 draw_rectangle(0, 0, _gw, _gh, false);
 
+// Sombra externa
 draw_set_color(c_black);
-draw_rectangle(_x + 6, _y + 7, _x + _w + 6, _y + _h + 7, false);
+draw_rectangle(
+    _x + 6, _y + 7,
+    _x + _w + 6, _y + _h + 7,
+    false
+);
 
+// Borda externa azul-clara
 draw_set_color(cor_borda);
 draw_rectangle(_x, _y, _x + _w, _y + _h, false);
 
+// Interior escuro da moldura
 draw_set_color(make_color_rgb(21, 29, 48));
-draw_rectangle(_x + 4, _y + 4, _x + _w - 4, _y + _h - 4, false);
+draw_rectangle(
+    _x + 4, _y + 4,
+    _x + _w - 4, _y + _h - 4,
+    false
+);
+
+// --------------------------------------------------
+// 2. MOLDURA DE MADEIRA
+// --------------------------------------------------
 
 draw_set_color(cor_madeira);
-draw_rectangle(_page_x - 7, _page_y - 7, _page_x + _page_w * 2 + 18, _page_y + _page_h + 7, false);
-draw_set_color(cor_detalhe);
-draw_rectangle(_page_x - 7, _page_y - 7, _page_x + _page_w * 2 + 18, _page_y + _page_h + 7, true);
+draw_rectangle(
+    _page_x - 7, _page_y - 7,
+    _page_x + _page_w * 2 + 18, _page_y + _page_h + 7,
+    false
+);
 
-// Paginas
+draw_set_color(cor_detalhe);
+draw_rectangle(
+    _page_x - 7, _page_y - 7,
+    _page_x + _page_w * 2 + 18, _page_y + _page_h + 7,
+    true
+);
+
+// --------------------------------------------------
+// 3. PAGINAS DO CADERNO
+// --------------------------------------------------
+
 draw_set_color(cor_papel);
-draw_rectangle(_page_x, _page_y, _page_x + _page_w, _page_y + _page_h, false);
-draw_rectangle(_right_x, _page_y, _right_x + _page_w, _page_y + _page_h, false);
+draw_rectangle(
+    _page_x, _page_y,
+    _page_x + _page_w, _page_y + _page_h,
+    false
+);
 
+draw_rectangle(
+    _right_x, _page_y,
+    _right_x + _page_w, _page_y + _page_h,
+    false
+);
+
+// Contorno das paginas
 draw_set_color(make_color_rgb(158, 118, 70));
-draw_rectangle(_page_x, _page_y, _page_x + _page_w, _page_y + _page_h, true);
-draw_rectangle(_right_x, _page_y, _right_x + _page_w, _page_y + _page_h, true);
 
-// Lombada
+draw_rectangle(
+    _page_x, _page_y,
+    _page_x + _page_w, _page_y + _page_h,
+    true
+);
+
+draw_rectangle(
+    _right_x, _page_y,
+    _right_x + _page_w, _page_y + _page_h,
+    true
+);
+
+// Lombada central
 draw_set_color(make_color_rgb(121, 70, 48));
-draw_rectangle(_page_x + _page_w - 3, _page_y, _right_x + 3, _page_y + _page_h, false);
+draw_rectangle(
+    _page_x + _page_w - 3, _page_y,
+    _right_x + 3, _page_y + _page_h,
+    false
+);
+
 draw_set_color(cor_detalhe);
-draw_line(_page_x + _page_w, _page_y + 8, _page_x + _page_w, _page_y + _page_h - 8);
+draw_line(
+    _page_x + _page_w, _page_y + 8,
+    _page_x + _page_w, _page_y + _page_h - 8
+);
 
 // --------------------------------------------------
-// 2. ABAS
+// 4. TRES ABAS
 // --------------------------------------------------
 
-var _nomes_abas = ["EVIDENCIAS", "FERRAMENTAS", "CATALOGO", "GLOSSARIO"];
+var _nomes_abas = [
+    "EVIDENCIAS",
+    "FERRAMENTAS",
+    "CATALOGO"
+];
 
-for (var i = 0; i < total_abas; i++)
+for (var i = 0; i < 3; i++)
 {
-    var _tx = _x + _tab_margin + i * (_tab_w + _tab_gap);
+    var _tx = _x + _tab_margin
+        + i * (_tab_w + _tab_gap);
+
     var _ativa = (aba_atual == i);
 
+    // Sombra da aba
     draw_set_color(c_black);
-    draw_rectangle(_tx + 3, _tab_y + 4, _tx + _tab_w + 3, _tab_y + _tab_h + 4, false);
+    draw_rectangle(
+        _tx + 3, _tab_y + 4,
+        _tx + _tab_w + 3, _tab_y + _tab_h + 4,
+        false
+    );
 
-    draw_set_color(_ativa ? make_color_rgb(45, 65, 94) : cor_aba);
-    draw_rectangle(_tx, _tab_y, _tx + _tab_w, _tab_y + _tab_h, false);
+    // Fundo da aba
+    if (_ativa)
+    {
+        draw_set_color(make_color_rgb(45, 65, 94));
+    }
+    else
+    {
+        draw_set_color(cor_aba);
+    }
 
+    draw_rectangle(
+        _tx, _tab_y,
+        _tx + _tab_w, _tab_y + _tab_h,
+        false
+    );
+
+    // Contorno
     draw_set_color(_ativa ? cor_borda : cor_detalhe);
-    draw_rectangle(_tx, _tab_y, _tx + _tab_w, _tab_y + _tab_h, true);
 
+    draw_rectangle(
+        _tx, _tab_y,
+        _tx + _tab_w, _tab_y + _tab_h,
+        true
+    );
+
+    // Nome da aba
     draw_set_color(c_white);
-    draw_text(_tx + 12, _tab_y + 18, _nomes_abas[i]);
-}
 
-// Cabecalhos das duas paginas (titulo + linha)
-var _titulo_esq = "";
-var _titulo_dir = "";
-
-if (aba_atual == 0)
-{
-    _titulo_esq = "Mapeamento de Evidencias";
-    _titulo_dir = titulo_fase;
+    draw_text(
+        _tx + 12,
+        _tab_y + 18,
+        _nomes_abas[i]
+    );
 }
-else if (aba_atual == 1)
-{
-    var _pag = ferramentas_paginas[ferramentas_pagina];
-    _titulo_esq = _pag.titulo_esq;
-    _titulo_dir = _pag.titulo_dir;
-}
-else if (aba_atual == 2)
-{
-    _titulo_esq = "Catalogo de Ameacas";
-    _titulo_dir = "Como se proteger";
-}
-else
-{
-    _titulo_esq = "Glossario";
-    _titulo_dir = "Termos da Fase " + string(numero_fase);
-}
-
-draw_set_color(cor_texto);
-draw_text(_page_x + 25, _page_y + 23, _titulo_esq);
-draw_text(_right_x + 25, _page_y + 23, _titulo_dir);
-
-draw_set_color(make_color_rgb(93, 66, 43));
-draw_line(_page_x + 20, _page_y + 57, _page_x + _page_w - 20, _page_y + 57);
-draw_line(_right_x + 20, _page_y + 57, _right_x + _page_w - 20, _page_y + 57);
 
 // --------------------------------------------------
-// 3. ABA EVIDENCIAS
+// 5. CONTEUDO DA ABA EVIDENCIAS
 // --------------------------------------------------
 
 if (aba_atual == 0)
 {
-    var _n_ev = array_length(evidencias);
+    // Cabecalhos
+    draw_set_color(cor_texto);
 
-    for (var i = 0; i < _n_ev; i++)
+    draw_text(
+        _page_x + 25, _page_y + 23,
+        "Mapeamento de Evidencias"
+    );
+
+    draw_text(
+        _right_x + 25, _page_y + 23,
+        "O SOFTWARE ANTIGO"
+    );
+
+    draw_set_color(make_color_rgb(93, 66, 43));
+
+    draw_line(
+        _page_x + 20, _page_y + 57,
+        _page_x + _page_w - 20, _page_y + 57
+    );
+
+    draw_line(
+        _right_x + 20, _page_y + 57,
+        _right_x + _page_w - 20, _page_y + 57
+    );
+
+    // Lista de evidencias
+    for (var i = 0; i < array_length(evidencias); i++)
     {
         var _cx = _page_x + 30;
-        var _cy = _page_y + 86 + i * evidencia_espaco;
+        var _cy = _page_y + 86 + i * 48;
 
         // Caixa de selecao
         draw_set_color(cor_texto);
-        draw_rectangle(_cx, _cy, _cx + 27, _cy + 27, false);
-        draw_set_color(c_white);
-        draw_rectangle(_cx + 3, _cy + 3, _cx + 24, _cy + 24, false);
+        draw_rectangle(
+            _cx, _cy,
+            _cx + 27, _cy + 27,
+            false
+        );
 
+        draw_set_color(c_white);
+        draw_rectangle(
+            _cx + 3, _cy + 3,
+            _cx + 24, _cy + 24,
+            false
+        );
+
+        // Marca de selecao
         if (evidencias[i])
         {
             draw_set_color(make_color_rgb(34, 48, 62));
-            draw_line(_cx + 5, _cy + 5, _cx + 22, _cy + 22);
-            draw_line(_cx + 22, _cy + 5, _cx + 5, _cy + 22);
+
+            draw_line(
+                _cx + 5, _cy + 5,
+                _cx + 22, _cy + 22
+            );
+
+            draw_line(
+                _cx + 22, _cy + 5,
+                _cx + 5, _cy + 22
+            );
         }
 
+        // Texto da evidencia
         draw_set_color(cor_texto);
-        draw_set_font(fonte_caderno);
-        draw_text(_cx + 36, _cy + 4, evidencias_nome[i]);
 
-        // Dica de onde procurar
-        if (evidencias_dica[i] != "")
-        {
-            draw_set_color(cor_secundaria);
-            texto_bloco(_cx + 36, _cy + 30, evidencias_dica[i], _page_x + _page_w - 20 - (_cx + 36), "");
-        }
+        draw_text(
+            _cx + 36,
+            _cy + 4,
+            evidencias_nome[i]
+        );
     }
 
-    // Observacao geral abaixo da lista
-    if (evidencias_nota != "")
-    {
-        draw_set_color(cor_secundaria);
-        texto_bloco(_page_x + 30, _page_y + 86 + _n_ev * evidencia_espaco + 4, evidencias_nota, _page_w - 60, "");
-    }
+    // Descricao da ameaca
+    draw_set_color(cor_texto);
 
-    // Objetivo e roteiro
-    desenhar_coluna(_right_x, _page_y + 70, _page_w, roteiro_itens);
+    draw_text_ext(
+        _right_x + 25,
+        _page_y + 82,
+        "Um servidor interno antigo foi reiniciado pelos robos, mas seu software nao e atualizado ha bastante tempo.",
+        16,
+        _page_w - 50
+    );
 
     // Botao de confirmacao
     var _bx = _right_x + 24;
@@ -177,51 +271,179 @@ if (aba_atual == 0)
     var _bw = _page_w - 48;
     var _bh = 46;
 
-    var _confirmada = fase_confirmada();
-    var _concluida = fase_concluida();
-    var _todas = todas_evidencias_marcadas();
-
     draw_set_color(make_color_rgb(54, 42, 44));
-    draw_rectangle(_bx + 3, _by + 3, _bx + _bw + 3, _by + _bh + 3, false);
 
-    draw_set_color(_confirmada ? make_color_rgb(48, 111, 74) : make_color_rgb(117, 67, 70));
-    draw_rectangle(_bx, _by, _bx + _bw, _by + _bh, false);
+    draw_rectangle(
+        _bx + 3, _by + 3,
+        _bx + _bw + 3, _by + _bh + 3,
+        false
+    );
 
-    draw_set_color((_concluida && _todas) ? cor_borda : make_color_rgb(130, 130, 110));
-    draw_rectangle(_bx, _by, _bx + _bw, _by + _bh, true);
+    draw_set_color(
+        ameaca_confirmada
+        ? make_color_rgb(48, 111, 74)
+        : make_color_rgb(117, 67, 70)
+    );
 
-    var _texto_botao = texto_confirmar;
-    if (_confirmada) _texto_botao = texto_confirmado;
-    else if (!_concluida) _texto_botao = "Aguardando analise do terminal";
-    else if (!_todas) _texto_botao = "Marque todas as evidencias";
+    draw_rectangle(
+        _bx, _by,
+        _bx + _bw, _by + _bh,
+        false
+    );
+
+    draw_set_color(
+        (global.incidente_002_concluido
+            && array_length(evidencias) > 0
+            && evidencias[0]
+            && evidencias[1]
+            && evidencias[2])
+        ? cor_borda
+        : make_color_rgb(130, 130, 110)
+    );
+
+    draw_rectangle(
+        _bx, _by,
+        _bx + _bw, _by + _bh,
+        true
+    );
 
     draw_set_color(c_white);
-    draw_set_font(fonte_caderno);
-    draw_text(_bx + 25, _by + 13, _texto_botao);
+
+    if (ameaca_confirmada)
+    {
+        draw_text(
+            _bx + 25, _by + 13,
+            "Ameaca Confirmada!"
+        );
+    }
+    else if (!global.incidente_002_concluido)
+    {
+        draw_text(
+            _bx + 25, _by + 13,
+            "Aguardando analise do terminal"
+        );
+    }
+    else if (!evidencias[0] || !evidencias[1] || !evidencias[2])
+    {
+        draw_text(
+            _bx + 25, _by + 13,
+            "Marque todas as evidencias"
+        );
+    }
+    else
+    {
+        draw_text(
+            _bx + 25, _by + 13,
+            "Confirmar Ameaca"
+        );
+    }
+
+    // Numero da pagina
+    draw_set_color(cor_texto);
+
+    draw_text(
+        _page_x + 12,
+        _page_y + _page_h - 28,
+        "Pagina 1"
+    );
 }
 
 // --------------------------------------------------
-// 4. ABA FERRAMENTAS
+// 6. CONTEUDO DA ABA FERRAMENTAS
 // --------------------------------------------------
 
 else if (aba_atual == 1)
 {
-    var _pag_atual = ferramentas_paginas[ferramentas_pagina];
-    desenhar_coluna(_page_x, _page_y + 70, _page_w, _pag_atual.esq);
-    desenhar_coluna(_right_x, _page_y + 70, _page_w, _pag_atual.dir);
+    draw_set_color(cor_texto);
 
-    var _total_pag = array_length(ferramentas_paginas);
+    var _titulo_ferramentas = "Ferramentas de Investigacao";
+    if (ferramentas_pagina == 1) _titulo_ferramentas = "Linux";
 
-    if (_total_pag > 1)
+    draw_text(
+        _page_x + 25, _page_y + 23,
+        _titulo_ferramentas
+    );
+
+    draw_line(
+        _page_x + 20, _page_y + 57,
+        _page_x + _page_w - 20, _page_y + 57
+    );
+
+    if (ferramentas_pagina == 0)
     {
-        // Setas sem pagina naquela direcao ficam apagadas
-        var _alpha_prev = (ferramentas_pagina > 0) ? 1 : 0.25;
-        var _alpha_next = (ferramentas_pagina < _total_pag - 1) ? 1 : 0.25;
+        var _ferramentas = [
+            "Nmap - Descoberta de redes"
+        ];
 
+        for (var i = 0; i < array_length(_ferramentas); i++)
+        {
+            var _fy = _page_y + 82 + i * 48;
+
+            draw_set_color(make_color_rgb(225, 211, 161));
+
+            draw_rectangle(
+                _page_x + 20, _fy,
+                _page_x + _page_w - 20, _fy + 36,
+                false
+            );
+
+            draw_set_color(cor_texto);
+
+            draw_text(
+                _page_x + 30, _fy + 10,
+                _ferramentas[i]
+            );
+        }
+
+        draw_text(_page_x + 25, _page_y + 126, "nmap -sV <Ip_do_alvo>");
+        draw_text(_page_x + 25, _page_y + 150, "#identificar as versoes dos servicos");
+        draw_text(_page_x + 25, _page_y + 174, "nmap -sV --script <script> <Ip_do_alvo>");
+        draw_text(_page_x + 25, _page_y + 198, "#Executar um script especifico");
+
+        draw_text(_page_x + 25, _page_y + 242, "Uso das Ferramentas");
+        draw_line(
+            _page_x + 20, _page_y + 278,
+            _page_x + _page_w - 20, _page_y + 278
+        );
+        draw_text_ext(
+            _page_x + 25,
+            _page_y + 296,
+            "NSE e o mecanismo de scripts do Nmap que permite automatizar tarefas.",
+            16,
+            _page_w - 50
+        );
+    }
+    else
+    {
+        draw_text(_page_x + 25, _page_y + 82, "ls");
+        draw_text(_page_x + 25, _page_y + 106, "#listar arquivos e diretorios");
+        draw_text(_page_x + 25, _page_y + 130, "cat");
+        draw_text(_page_x + 25, _page_y + 154, "#exibir conteudo de arquivos");
+
+        draw_text(_right_x + 25, _page_y + 23, "Bloco de notas");
+        draw_line(
+            _right_x + 20, _page_y + 57,
+            _right_x + _page_w - 20, _page_y + 57
+        );
+        draw_text(_right_x + 25, _page_y + 82, "N");
+        draw_text(_right_x + 25, _page_y + 106, "#abrir bloco para anotar pistas");
+        draw_text(_right_x + 25, _page_y + 130, "notas");
+        draw_text(_right_x + 25, _page_y + 154, "#mostrar anotacoes no terminal");
+
+        draw_text_ext(
+            _right_x + 25,
+            _page_y + 200,
+            "Dica: organize CVEs, comandos e observacoes para agilizar a confirmacao da ameaca.",
+            18,
+            _page_w - 50
+        );
+    }
+
+    if (ferramentas_total_paginas > 1)
+    {
         draw_set_color(make_color_rgb(158, 118, 70));
 
-        // Voltar
-        draw_set_alpha(_alpha_prev);
+        // Triangulo de voltar
         draw_triangle(
             _right_x + _page_w - 52, _page_y + _page_h - 34,
             _right_x + _page_w - 74, _page_y + _page_h - 22,
@@ -235,8 +457,7 @@ else if (aba_atual == 1)
             true
         );
 
-        // Avancar
-        draw_set_alpha(_alpha_next);
+        // Triangulo de avancar
         draw_triangle(
             _right_x + _page_w - 40, _page_y + _page_h - 34,
             _right_x + _page_w - 18, _page_y + _page_h - 22,
@@ -249,77 +470,128 @@ else if (aba_atual == 1)
             _right_x + _page_w - 41, _page_y + _page_h - 10,
             true
         );
-        draw_set_alpha(1);
 
-        // Pulso ao clicar
         if (nav_anim_prev > 0)
         {
-            var _pp = 2 + floor(nav_anim_prev / 2);
+            var _pulso_prev = 2 + floor(nav_anim_prev / 2);
             draw_set_alpha(0.7);
             draw_set_color(cor_detalhe);
             draw_triangle(
-                _right_x + _page_w - 52 + _pp, _page_y + _page_h - 34 - _pp,
-                _right_x + _page_w - 74 - _pp, _page_y + _page_h - 22,
-                _right_x + _page_w - 52 + _pp, _page_y + _page_h - 10 + _pp,
+                _right_x + _page_w - 52 + _pulso_prev, _page_y + _page_h - 34 - _pulso_prev,
+                _right_x + _page_w - 74 - _pulso_prev, _page_y + _page_h - 22,
+                _right_x + _page_w - 52 + _pulso_prev, _page_y + _page_h - 10 + _pulso_prev,
+                true
+            );
+            draw_set_alpha(0.35);
+            draw_triangle(
+                _right_x + _page_w - 52 + _pulso_prev + 2, _page_y + _page_h - 34 - _pulso_prev - 2,
+                _right_x + _page_w - 74 - _pulso_prev - 2, _page_y + _page_h - 22,
+                _right_x + _page_w - 52 + _pulso_prev + 2, _page_y + _page_h - 10 + _pulso_prev + 2,
                 true
             );
             draw_set_alpha(1);
+            draw_set_color(make_color_rgb(158, 118, 70));
         }
 
         if (nav_anim_next > 0)
         {
-            var _pn = 2 + floor(nav_anim_next / 2);
+            var _pulso_next = 2 + floor(nav_anim_next / 2);
             draw_set_alpha(0.7);
             draw_set_color(cor_detalhe);
             draw_triangle(
-                _right_x + _page_w - 40 - _pn, _page_y + _page_h - 34 - _pn,
-                _right_x + _page_w - 18 + _pn, _page_y + _page_h - 22,
-                _right_x + _page_w - 40 - _pn, _page_y + _page_h - 10 + _pn,
+                _right_x + _page_w - 40 - _pulso_next, _page_y + _page_h - 34 - _pulso_next,
+                _right_x + _page_w - 18 + _pulso_next, _page_y + _page_h - 22,
+                _right_x + _page_w - 40 - _pulso_next, _page_y + _page_h - 10 + _pulso_next,
+                true
+            );
+            draw_set_alpha(0.35);
+            draw_triangle(
+                _right_x + _page_w - 40 - _pulso_next - 2, _page_y + _page_h - 34 - _pulso_next - 2,
+                _right_x + _page_w - 18 + _pulso_next + 2, _page_y + _page_h - 22,
+                _right_x + _page_w - 40 - _pulso_next - 2, _page_y + _page_h - 10 + _pulso_next + 2,
                 true
             );
             draw_set_alpha(1);
+            draw_set_color(make_color_rgb(158, 118, 70));
         }
     }
 }
 
 // --------------------------------------------------
-// 5. ABA CATALOGO
+// 7. CONTEUDO DA ABA CATALOGO
 // --------------------------------------------------
 
 else if (aba_atual == 2)
 {
-    desenhar_coluna(_page_x, _page_y + 70, _page_w, catalogo_esq);
-    desenhar_coluna(_right_x, _page_y + 70, _page_w, catalogo_dir);
-}
+    draw_set_color(cor_texto);
 
-// --------------------------------------------------
-// 6. ABA GLOSSARIO
-// --------------------------------------------------
+    draw_text(
+        _page_x + 25, _page_y + 23,
+        "Catalogo de Ameacas"
+    );
 
-else
-{
-    // Cada termo: [nome, definicao, comparacao do dia a dia]
-    var _gl = _page_w - 50;
-    var _metade = ceil(array_length(glossario_termos) / 2);
-    var _gy_esq = _page_y + 70;
-    var _gy_dir = _page_y + 70;
+    draw_line(
+        _page_x + 20, _page_y + 57,
+        _page_x + _page_w - 20, _page_y + 57
+    );
 
-    for (var i = 0; i < array_length(glossario_termos); i++)
+    var _ameacas = [
+        "Exploracao de CVEs"
+    ];
+
+    for (var i = 0; i < array_length(_ameacas); i++)
     {
-        var _na_esquerda = (i < _metade);
-        var _gx = _na_esquerda ? _page_x + 25 : _right_x + 25;
-        var _gy = _na_esquerda ? _gy_esq : _gy_dir;
-        var _t = glossario_termos[i];
+        var _ay = _page_y + 78 + i * 43;
+
+        draw_set_color(make_color_rgb(225, 211, 161));
+
+        draw_rectangle(
+            _page_x + 20, _ay,
+            _page_x + _page_w - 20, _ay + 33,
+            false
+        );
 
         draw_set_color(cor_texto);
-        _gy = texto_bloco(_gx, _gy, _t[1], _gl, _t[0] + ":");
-        draw_set_color(cor_secundaria);
-        _gy = texto_bloco(_gx, _gy, _t[2], _gl, "");
-        _gy += 12;
 
-        if (_na_esquerda) _gy_esq = _gy;
-        else _gy_dir = _gy;
+        draw_text(
+            _page_x + 30, _ay + 8,
+            _ameacas[i]
+        );
     }
+
+    draw_set_color(cor_texto);
+
+    draw_text(
+        _right_x + 25, _page_y + 23,
+        "Sobre o Catalogo"
+    );
+
+    draw_line(
+        _right_x + 20, _page_y + 57,
+        _right_x + _page_w - 20, _page_y + 57
+    );
+
+    draw_text_ext(
+        _right_x + 25,
+        _page_y + 82,
+        "Consulte aqui as categorias de ameacas identificadas durante a investigacao.",
+        20,
+        _page_w - 50
+    );
+
+    draw_text_ext(
+        _page_x + 25,
+        _page_y + 126,
+        "CVE (Common Vulnerabilities and Exposures) e uma identificacao unica atribuida publicamente para vulnerabilidades de seguranca conhecida.",
+        18,
+        _page_w - 50
+    );
+
+    draw_text(
+        _page_x + 12,
+        _page_y + _page_h - 28,
+        "Pagina 3"
+    );
 }
 
 // Restaurar configuracoes de desenho

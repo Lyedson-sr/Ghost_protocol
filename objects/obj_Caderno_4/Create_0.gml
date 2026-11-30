@@ -32,7 +32,7 @@ evidencias_dica = [
     "Aparece na listagem detalhada (ls -l).",
     "O grupo que tem permissao de ler o arquivo."
 ];
-evidencias_nota = "Pista: o relatorio de acessos mostra que o usuario user1 abriu a collection sem ter autorizacao.";
+evidencias_nota = "\nPista: o relatorio de acessos mostra que o usuario user1 abriu a collection sem ter autorizacao.";
 
 // Itens de coluna: ["box", titulo] ["cmd", comando] ["ex", exemplo]
 // ["txt", texto, trecho_em_negrito] ["nota", texto] ["esp", pixels]

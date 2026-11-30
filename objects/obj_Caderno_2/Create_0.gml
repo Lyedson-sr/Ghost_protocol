@@ -23,7 +23,7 @@ texto_confirmado = "Evidencias Registradas!";
 // ---------- Evidencias ----------
 evidencias_nome = ["URL", "CWE"];
 evidencias_dica = [
-    "Endereco usado para baixar o arquivo restrito.",
+    "Endereco do arquivo restrito.",
     "O codigo da falha esta no Catalogo."
 ];
 evidencias_nota = "";

@@ -41,10 +41,10 @@ roteiro_itens = [
 // ---------- Ferramentas ----------
 ferramentas_paginas = [
     {
-        titulo_esq: "1. Ver versoes",
+        titulo_esq: "1. Verificar versoes",
         titulo_dir: "2. Procurar falhas",
         esq: [
-            ["box", "Nmap - Versoes"],
+            ["box", "Nmap - Scanner de Versao"],
             ["cmd", "nmap -sV IP"],
             ["ex", "Exemplo: nmap -sV 10.0.0.5"],
             ["esp", 10],

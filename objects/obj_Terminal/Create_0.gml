@@ -664,6 +664,7 @@ if (eh_kali) {
                 "sudo gpasswd -d user1 api-testers" ] }),
         passo({ base: "groups", aceita: ["groups user1"], requer: [1], duracao: 1,
             saida: ["user1 : user1"],
+            saida_antes: ["user1 : user1 api-testers"],   // antes da remocao, o grupo ainda aparece
             dicas: [
                 "Verifique novamente os grupos do usuario.",
                 "Use groups seguido do nome do usuario.",

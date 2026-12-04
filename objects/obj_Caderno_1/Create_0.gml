@@ -166,6 +166,18 @@ todas_evidencias_marcadas = function()
     return true;
 };
 
+// Regra do botao de confirmacao: so confirma com a fase concluida no terminal
+// e todas as evidencias marcadas. Separada do clique para poder ser testada.
+tentar_confirmar = function()
+{
+    if (fase_concluida() && todas_evidencias_marcadas())
+    {
+        ao_confirmar();
+        return true;
+    }
+    return false;
+};
+
 // Paragrafo com quebra de linha; devolve o Y logo abaixo dele.
 // _destaque: trecho inicial desenhado em "negrito" ("" = nenhum).
 texto_bloco = function(_tx, _ty, _texto, _largura, _destaque)

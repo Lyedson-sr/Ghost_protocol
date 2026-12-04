@@ -69,11 +69,9 @@ if (mouse_check_button_pressed(mb_left))
         var _bw = _page_w - 48;
         var _bh = 46;
 
-        if (point_in_rectangle(_mx, _my, _bx, _by, _bx + _bw, _by + _bh)
-            && fase_concluida()
-            && todas_evidencias_marcadas())
+        if (point_in_rectangle(_mx, _my, _bx, _by, _bx + _bw, _by + _bh))
         {
-            ao_confirmar();
+            tentar_confirmar();
         }
     }
     else if (aba_atual == 1)

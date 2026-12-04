@@ -25,6 +25,7 @@
     {"$GMFolder":"","%Name":"Sprites parados","folderPath":"folders/Sprites/Sprites_Player/Sprites parados.yy","name":"Sprites parados","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Sprites se movendo","folderPath":"folders/Sprites/Sprites_Player/Sprites se movendo.yy","name":"Sprites se movendo","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Sprites_Portais","folderPath":"folders/Sprites/Sprites_Portais.yy","name":"Sprites_Portais","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Testes","folderPath":"folders/Testes.yy","name":"Testes","resourceType":"GMFolder","resourceVersion":"2.0",},
   ],
   "ForcedPrefabProjectReferences":[],
   "IncludedFiles":[
@@ -88,6 +89,7 @@
     {"id":{"name":"obj_servidor","path":"objects/obj_servidor/obj_servidor.yy",},},
     {"id":{"name":"obj_sono","path":"objects/obj_sono/obj_sono.yy",},},
     {"id":{"name":"obj_Terminal","path":"objects/obj_Terminal/obj_Terminal.yy",},},
+    {"id":{"name":"obj_test_runner","path":"objects/obj_test_runner/obj_test_runner.yy",},},
     {"id":{"name":"Object29","path":"objects/Object29/Object29.yy",},},
     {"id":{"name":"Object30","path":"objects/Object30/Object30.yy",},},
     {"id":{"name":"Object50","path":"objects/Object50/Object50.yy",},},
@@ -95,6 +97,7 @@
     {"id":{"name":"Object52","path":"objects/Object52/Object52.yy",},},
     {"id":{"name":"Object53","path":"objects/Object53/Object53.yy",},},
     {"id":{"name":"Room_Menu","path":"rooms/Room_Menu/Room_Menu.yy",},},
+    {"id":{"name":"Room_Testes","path":"rooms/Room_Testes/Room_Testes.yy",},},
     {"id":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
     {"id":{"name":"Room2","path":"rooms/Room2/Room2.yy",},},
     {"id":{"name":"Room3","path":"rooms/Room3/Room3.yy",},},
@@ -162,6 +165,7 @@
     {"roomId":{"name":"Room3","path":"rooms/Room3/Room3.yy",},},
     {"roomId":{"name":"Room4","path":"rooms/Room4/Room4.yy",},},
     {"roomId":{"name":"Room5","path":"rooms/Room5/Room5.yy",},},
+    {"roomId":{"name":"Room_Testes","path":"rooms/Room_Testes/Room_Testes.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[

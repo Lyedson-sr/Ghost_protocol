@@ -368,12 +368,6 @@ executar = function(_entrada) {
         }
     }
 
-    if (_cmd == "nmap scan report for 192.168.1.50") {
-        adicionar("out", "Nmap scan report for 192.168.1.50");
-        global.incidente_002_concluido = true;
-        return;
-    }
-
     if (_cmd == "clear" || _cmd == "cls" || _cmd == "limpar") { linhas = []; return; }
 
     if (_cmd == "ajuda" || _cmd == "help") {
